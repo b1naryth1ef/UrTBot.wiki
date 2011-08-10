@@ -1,1 +1,3 @@
-Welcome to the UrTBot wiki!
+Welcome:
+
+[[Developing Mods]]
