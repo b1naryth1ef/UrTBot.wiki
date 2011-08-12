@@ -20,14 +20,14 @@ Note: Although myfunction looks like a variable, it's really just a function wit
 Step 5: Test the bot!    
     
 An example script:      
-```
-from main import Api
-a = Api()
 
-def sayhi(obj):
-    a.say("Hi!")
-a.register("command",("!hi",sayhi))
-```
+    from main import Api
+    a = Api()
+    
+    def sayhi(obj):
+        a.say("Hi!")
+    a.register("command",("!hi",sayhi))
+
     
 Also see:    
 [[API]]
