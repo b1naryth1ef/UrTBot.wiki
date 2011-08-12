@@ -1,5 +1,5 @@
 #Events:    
-_Anything with a "+" is added in._
+_Anything with a "+" is added in._    
 +kill     
 	-Attacker : str    
 	-Victim : str    
