@@ -41,3 +41,4 @@ say(msg) - Posts a MSG into chat w/ correct formatting/coloring
 tell(uid,msg) - Tells a user something (UID should be int?)    
 rcon(cmd) - Returns the output of a RCON command    
 plist() - Proper list of connected players (They're all objects!)    
+q(cmd) - Access to PyQuake3 (Just don't use this!) 
