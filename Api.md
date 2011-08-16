@@ -34,8 +34,7 @@ cmd
 	- Name : str    
 	- IP : str    
     
-#API Hooks:    
-Register(Type, Data) - Type is either command or event. Data is tuple of (command/event name, function)    
+#API Hooks:        
 ping() - Tests if a plugin is working / API is functioning    
 say(msg) - Posts a MSG into chat w/ correct formatting/coloring    
 tell(uid,msg) - Tells a user something (UID should be int?)    
