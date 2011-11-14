@@ -1,6 +1,6 @@
 #Events:
 Dump from the events.py file:
-`'CHAT_MESSAGE': CHAT_MESSAGE,
+```'CHAT_MESSAGE': CHAT_MESSAGE,
 	'TEAMCHAT_MESSAGE': TEAMCHAT_MESSAGE,
 	'CLIENT_COMMAND': CLIENT_COMMAND,
 	'CLIENT_TELL':None, #
@@ -27,4 +27,4 @@ Dump from the events.py file:
 	'GAME_ROUND_END':None,
 	'GAME_MATCH_END':None,
 	'GAME_MATCH_START':None,
-	'GENERIC':None,`
+	'GENERIC':None,```
