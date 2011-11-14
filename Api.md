@@ -1,43 +1,30 @@
-#Events:    
-_Anything with a "+" is added in._    
-+kill     
-	-Attacker : str    
-	-Victim : str    
-	-Method : str    
-death    
-suicide    
-tk    
-    
-pickup flag    
-drop flag    
-cap flag    
-return flag    
-    
-plant bomb    
-defuse bomb    
-drop bomb    
-pickup bomb    
-bomb explode    
-    
-round over    
-red win    
-blue win    
-round tie    
-    
-+msg    
-	-Sender : str    
-	-Message : str    
-	-IsCommand : Bool    
-cmd    
-+conn    
-	- Uid : str (possibly int later on, so be ready for that (Just Str() everything))    
-	- Name : str    
-	- IP : str    
-    
-#API Hooks:        
-ping() - Tests if a plugin is working / API is functioning    
-say(msg) - Posts a MSG into chat w/ correct formatting/coloring    
-tell(uid,msg) - Tells a user something (UID should be int?)    
-rcon(cmd) - Returns the output of a RCON command    
-plist() - Proper list of connected players (They're all objects!)    
-q(cmd) - Access to PyQuake3 (Just don't use this!) 
+#Events:
+Dump from the events.py file:
+`'CHAT_MESSAGE': CHAT_MESSAGE,
+	'TEAMCHAT_MESSAGE': TEAMCHAT_MESSAGE,
+	'CLIENT_COMMAND': CLIENT_COMMAND,
+	'CLIENT_TELL':None, #
+	'CLIENT_JOIN':None, #
+	'CLIENT_CONNECT':CLIENT_CONNECT,
+	'CLIENT_DISCONNECT':CLIENT_DISCONNECT, #
+	'CLIENT_USERINFO':None, #
+	'CLIENT_QUIT':None, #
+	'CLIENT_KICKED':None, #
+	'CLIENT_SWITCHTEAM':None, #
+	'CLIENT_KILL':None, #
+	'CLIENT_GENERICDEATH':None, #
+	'CLIENT_KILLTEAM':None, #
+	'CLIENT_SUICIDE':CLIENT_SUICIDE, #
+	'CLIENT_WORLDDEATH':None,
+	'CLIENT_HIT':None,
+	'CLIENT_PICKUPITEM':CLIENT_PICKUPITEM,
+	'CLIENT_CHANGENAME':None,
+	'CLIENT_CHANGELOADOUT':None,
+	'GAME_FLAGPICKUP':GAME_FLAGPICKUP,
+	'GAME_FLAGDROP':GAME_FLAGDROP,
+	'GAME_FLAGRETURN':GAME_FLAGRETURN,
+	'GAME_ROUND_START':None,
+	'GAME_ROUND_END':None,
+	'GAME_MATCH_END':None,
+	'GAME_MATCH_START':None,
+	'GENERIC':None,`
