@@ -1,5 +1,6 @@
+#API Methods    
     
-#API() Class:    
+##API() Class        
 - Color support: `API.x` (RED, GREEN, YELLOW, BLUE, CYAN, MAGENTA, WHITE, BLACK)    
 - Direct bot support `API.B.x` (Please, dont use this!)    
 - Direct RCON support `API.Q.x` (Not recommended to use this!)
