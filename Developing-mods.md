@@ -1,32 +1,16 @@
-Note: UrTBot is still very much in development. Because of this, there will probably be lots of changes in the future. Check back here for the latest API notes!    
+Please note, that UrTBot is still *very* much in development. Things are bound to change sometime in the future, so you should watch out for said changes, and make sure you keep your mods up to date!    
     
 # Creating a Mod:    
 Step 1: Create a new file, and place it in the ./mods/ directory.    
-Step 2: At the top of your mod file add the following:    
+Step 2: Add the following to your file:    
 
-    from main import Api #imports the API Class from the bot/wrapper    
-    a = Api() #Starts a custom API wrapper for your plugin.    
-     
-Step 3: Write some code! Use the [[API]] docs too interact with UrT! Most (if not everything) is handled by your API() object. For instance, sending code is as easy as `a.say("Hi!")`.        
-Step 4: Next, you'll need to register commands and events inside your script. The formatting for this is simple, each function which is called by an event or command (or both) should have both `funcname_events` and `funcname_commands` both of which are dictionaries, like so:
-
-    def function(obj): a.say("Words...")    
-    sayer_events = {"msg",function}    
-    sayer_commands = {"!say",function}    
-     
-After registering all the commands, you need a list to identify each function. Simply put, just add a list called "_funcs" and add the stringed name of each function that should be registered (each one needs _events and _commands to be registered correctly). Also to note: You will need a _name variable and _unload function to run it. The former should be a string'd name of your "module", and the latter should be a script to run on unloading or shutting down the bot.     
-Step 5: Test the bot!    
-    
-An example script:      
-
-    from main import Api
-    a = Api()
-
-    def sayhi(obj):
-        a.say("Hi!")
-    sayhi_events("")
-    sayhi_commands("!hi")
-
-    
+    _name = "MyModuleName"
+    _author = "MyName"
+    _version = 0.1
+  
+Step 3: The way we pass our API object is a little different, but works well. All you need is a function called init, which takes in an api object (`def init(a): pass`). We highly recommended globalizing the API object, so your functions can use it.    
+Step 4: Read the [[API]] docs to learn more about how to add commands, listen on events, and even add your own events.    
+Step 5: Thats all!    
 Also see:    
 [[API]]
+[[Events]]
