@@ -17,6 +17,6 @@
 - `addListener(event, function)`: Add a listener.     
 - `addListeners(events, function)`: Add multiple listeners (Events is a list).    
 - `addCmd(command, function, description, level)`: Add a command.
-- `addCmds(commands)`: All of the above, except in a tuple/list inside a list [[a,b,c,d],[w,x,y,z]].    
+- `addCmds(commands)`: All of the above, except in a tuple/list inside a list `[[a,b,c,d],[w,x,y,z]]`.    
 - 'addTrigger(trigger)`: Add an 'event' which can be called.    
 - 'getCmd(command)`: Get the command info.    
