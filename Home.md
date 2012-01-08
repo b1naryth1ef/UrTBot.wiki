@@ -20,4 +20,5 @@ To install, make sure you have python. If you do, just clone the repository (or 
 3. In a new console window, run the command `python start.py`, this will start the bot.    
 4. Enjoy! Please report bugs to the [issues](https://github.com/b1naryth1ef/UrTBot/issues) section!   
     
-[[Developing Mods]]
+##Developing Mods
+Although the Mod API may change in the future, we'd love for you to start making your own module to complement UrTBot. Checkout: [[Developing Mods]] for more on Mods!
