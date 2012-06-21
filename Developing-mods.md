@@ -1,26 +1,26 @@
-Please note, that UrTBot is still *very* much in development. Things are bound to change sometime in the future, so you should watch out for said changes, and make sure you keep your mods up to date!    
+B1nzy is lazy and will get around to this eventually, for now and example:
+
+```
+from bot.main import BOT
+from bot.api import listener, Event, command, A
+from bot.debug import log
+
+my_event = Event('PLUGIN_MYPLUGINNAME_MYEVENTNAME')
+
+@listener(my_event)
+def testingEvent(obj):
+    log.debug('Testing event works!')
+
+@listener('PLUGIN_TESTPLUGIN_A')
+def testListener(obj): pass
+
+@listener('CLIENT_CONN_KICKED')
+def testListener2(obj): pass
+
+@command('testing')
+def testingCommand(obj):
+    obj.client.tell('It works!')
     
-## Creating a Mod:    
-Step 1: Create a new file, which should be named `mymod.py`. Drop it into the ./mods/ directory in your UrTBot directory.    
-Step 2: Import the API handler (`from init import A`) and add the functions `init()` and `die()`.    
-Step 3: Add your code, test, and distribute!    
-    
-## Few notes:    
-* Don't conflict with other plugins
-* Don't use print as your debugging system, please use A.debug(MyMsg, ModuleName)
-* Don't override large functions, document your code well!
-
-## Example Mod: 
-
-    #ExampleMod.py
-    from init import A
-    
-    def MyCmd(Obj, F): A.say('IT WORKS!') #Note this takes TWO vars in! The second being a bool (to be implemented later)
-    def MyEvent(Obj): A.say('Events work!') #Note this takes only ONE var in!
-    def init(): A.addCmd('!example', MyCmd, "Just an example!", 1)
-    def die(): pass
-
-
-Also see:    
-[[API]]
-[[Events]]
+def init(B, A): pass
+def run(): pass
+```
