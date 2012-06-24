@@ -12,7 +12,7 @@ Every plugin is required to contain the run function, which is called (threaded)
 ### Plugin Imports
 Plugins are loaded after UrTBot is entirely ready. Therefore you can easily import almost anything from the default structure, such as in the example below. It is in theory possible for your plugin to load other plugins, if you do it in the run() function, however this method is not recommended, and you should use the built-in events as a control scheme.    
 
-```
+```python
 from bot.main import BOT
 from bot.debug import log
 from bot.api import listener, Event, command, A, Q3
@@ -24,7 +24,7 @@ import bot.const as const
 ### Plugin Configs
 Including in UrTBot is a custom config handler, that allows any plugin to use a custom config file. All config files are read/wrote in JSON, but your plugin can interface with them as a dictionary/object. The following demonstrates a typical config usage:
     
-```
+```python
 from bot.config_handler import ConfigFile
 
 default = {
@@ -42,7 +42,7 @@ print config.string_value #outputs "Foo bar"
 ## Command Structure
 Commands are the first half of UrTBot's base functionality. They allow your plugin to be controlled and interface with admins/players, are provide a very wide and open method of operation. To add a command, either call `A.addCommand`, or used the recommended decorator `@command`. The following is a basic example of a command.    
 
-```
+```python
 @command('test', 'Blah!', '', 1, ['testies'])
 def mapCmd(obj):
     m = obj.msg.split(' ', 1)
@@ -70,7 +70,7 @@ Events are allowed to use categories to help plugins organize calls. Categories 
 
 ## Example
 
-```
+```python
 from bot.main import BOT
 from bot.api import listener, Event, command, A
 from bot.debug import log
