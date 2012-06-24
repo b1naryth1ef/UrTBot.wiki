@@ -1,30 +1,5 @@
-B1nzy is lazy and will get around to this eventually, for now and example:
+Developing mods with the UrTBot API is fun, simple, and extremely powerful. All thats required is one .py file inside the bot/mods/ directory, with a function and any imports/commands/listeners/events you want, and UrTBot will handle the basic operation.    
 
-```
-from bot.main import BOT
-from bot.api import listener, Event, command, A
-from bot.debug import log
-
-my_event = Event('PLUGIN_MYPLUGINNAME_MYEVENTNAME')
-
-@listener(my_event)
-def testingEvent(obj):
-    log.debug('Testing event works!')
-
-@listener('PLUGIN_TESTPLUGIN_A')
-def testListener(obj): pass
-
-@listener('CLIENT_CONN_KICKED')
-def testListener2(obj): pass
-
-@command('testing')
-def testingCommand(obj):
-    obj.client.tell('It works!')
-    
-def init(B, A): pass
-def run(): pass
-```
-    
 ## Plugin Structure
     
 Plugins are simply one python file, that contain a few imports and basic functions, and are allowed to interact freely with UrTBot.    
@@ -92,3 +67,30 @@ Listeners are functions/classes/etc that want to know when an event, action or t
     
 ### Categories
 Events are allowed to use categories to help plugins organize calls. Categories are separated inside an events namespace, by `_`'s. For example, `PLUGIN_TEST_EVENT` has ONE event, and TWO categories, namely 'EVENT' as the event, and 'PLUGIN'/'PLUGIN_TEST' as the categories. Another event may be called `PLUGIN_TEST_EVENTB`, and a listener hooked into PLUGIN or PLUGIN_TEST will get calls from BOTH events.
+
+## Example
+
+```
+from bot.main import BOT
+from bot.api import listener, Event, command, A
+from bot.debug import log
+
+my_event = Event('PLUGIN_MYPLUGINNAME_MYEVENTNAME')
+
+@listener(my_event)
+def testingEvent(obj):
+    log.debug('Testing event works!')
+
+@listener('PLUGIN_TESTPLUGIN_A')
+def testListener(obj): pass
+
+@listener('CLIENT_CONN_KICKED')
+def testListener2(obj): pass
+
+@command('testing')
+def testingCommand(obj):
+    obj.client.tell('It works!')
+    
+def init(B, A): pass
+def run(): pass
+```
