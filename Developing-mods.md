@@ -1,16 +1,18 @@
-Developing mods with the UrTBot API is fun, simple, and extremely powerful. All thats required is one .py file inside the bot/mods/ directory, with a function and any imports/commands/listeners/events you want, and UrTBot will handle the basic operation.    
+Developing mods with the UrTBot API is fun, simple, and extremely powerful. All thats required is one .py file inside the bot/mods/ directory, with a function and any imports/commands/listeners/events you want, and UrTBot will handle the basic operation. UrTBot will even gives you cool functions and classes for managing configs, permissions, and more!    
 
 ## Plugin Structure
     
-Plugins are simply one python file, that contain a few imports and basic functions, and are allowed to interact freely with UrTBot.    
+Plugins are simply one python file, that contain a few imports and basic functions, and are allowed to interact freely with UrTBot. Plugins contain a few main ways they interact with UrTBot, functions, commands, events and listeners.    
 
 ### Plugin Functions
-Every plugin is required to contain the run function, which is called (threaded) when the bot is ready for your plugin to run. UrTBot will **NOT** run your plugin if it fails to have this function. Along with the run function, we provide a few other handy functions to help with the control structure of your plugin.    
-- `init`: This is a threaded function that should either set some globals (which is somewhat deprecated and may be removed) or load required items. The BOT class and config class are passed into this function. It is not recommended you run database calls in this function, but rather in the run function.    
-- `registerLoops`: This is a threaded function that should contain either a loop, or a spawner that threads multiple loops. It's called after init, but before run.    
+For UrTBot to interact with your plugin, it needs some handy functions to call. Inside your plugin, you should have the following 3 major plugins, which when called can do whatever you want (but we have some basic suggestions).    
+`onBoot`: This function is called when the bot first loads     all the plugins. Most likely you'll want to load any configs or database tables here. This is guarenteed to only be run ONCE when the bot first starts up, so your safe to run thread calls here too.    
+`onEnable`: Although the bot doesnt currently support enabling/de-abling of plugins, its on the roadmap. To remain ready for when we implement this, this function is called on start, and in theory whenever the plugin is enabled. This is guarenteed to only run at start, and then **after** the plugin has been disabled.    
+`onDisable`: This function will be run when the plugin is to disable, at this time it's also run when the bot shuts down. You'll probablly want to save configs here.
+ 
 
 ### Plugin Imports
-Plugins are loaded after UrTBot is entirely ready. Therefore you can easily import almost anything from the default structure, such as in the example below. It is in theory possible for your plugin to load other plugins, if you do it in the run() function, however this method is not recommended, and you should use the built-in events as a control scheme.    
+Plugins are loaded after UrTBot is entirely ready. Therefore you can easily import almost anything from the default structure, such as in the example below. It is in theory possible for your plugin to load other plugins, if you do it in the onEnable function, however this method is not recommended, and you should use the built-in events as a control scheme for inter-plugin communication.    
 
 ```python
 from bot.main import BOT
@@ -22,7 +24,7 @@ import bot.const as const
 ```
 
 ### Plugin Configs
-Including in UrTBot is a custom config handler, that allows any plugin to use a custom config file. All config files are read/wrote in JSON, but your plugin can interface with them as a dictionary/object. The following demonstrates a typical config usage:
+Included in UrTBot is a custom config handler, that allows any plugin to use a custom config file. All config files are read/wrote in JSON, but your plugin can interface with them as a dictionary/object. The following demonstrates a typical config usage:    
     
 ```python
 from bot.config_handler import ConfigFile
@@ -35,7 +37,7 @@ default = {
 }
 
 config = ConfigFile(os.path.join('./', 'bot', 'mods', 'config', 'PLUGINNAMEconfig.cfg'), default=default_config)
-
+    
 print config.string_value #outputs "Foo bar"
 ```
     
@@ -68,6 +70,14 @@ Listeners are functions/classes/etc that want to know when an event, action or t
 ### Categories
 Events are allowed to use categories to help plugins organize calls. Categories are separated inside an events namespace, by `_`'s. For example, `PLUGIN_TEST_EVENT` has ONE event, and TWO categories, namely 'EVENT' as the event, and 'PLUGIN'/'PLUGIN_TEST' as the categories. Another event may be called `PLUGIN_TEST_EVENTB`, and a listener hooked into PLUGIN or PLUGIN_TEST will get calls from BOTH events.
 
+## Namespaces
+UrTBot has a few classifications we make that are important to remember. First of all we have 3 major API objects that your plugin may choose to interact with.    
+`BOT` or `B`: This is the main bot, it holds valuable config options, and allows for control over other methods.    
+`Q3`: This is your plugins interface to the game server, it wraps around handy rcon functions, and allows direct rcon access with `Q3.R()`.    
+`A`: This is the API function, which handles the interface between plugins and the core bot. This allows you to register/unregister commands, events, etc.
+    
+UrTBot also holds namespaces for two different date storage structures of players, `Client` and `User`. The client, is an interface between a CURRENT in-game player, which allows for various functions `.tell()`, `.kick()` etc. The user on the other hand, is a interface between the database storage object of an in-game OR offline player, and certain long-term storage options `level` etc.
+    
 ## Example
 
 ```python

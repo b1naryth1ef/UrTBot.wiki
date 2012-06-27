@@ -1,18 +1,20 @@
 # About
-UrTBot is a wrapper around [Urban Terror](http://urbanterror.info) which allows admins to easier administrate and control a server through builtin and extendable plugins. It was inspired off the cool [B3 Bot](http://bigbrotherbot.net) and main aim is to be a fast, smart, and simple solution to otherwise lengthy and complex adminstrative actions.
+UrTBot is a wrapper around [Urban Terror](http://urbanterror.info) which allows admins to easier administrate, control and limit their server through builtin plugins, an a greatly extendable plugin API. It was inspired off the cool [B3 Bot](http://bigbrotherbot.net) which is avalible to use for lots of games. As opposed to B3, our goal is to remain fast, lightweight, simple and easy to use, while staying reliable and useable for power-admins.
 
 ##Advantages over B3
-* Faster, and safer RCON (No delay in sending commands yet 100% thread-safe!)
-* Smaller (Less code is cooler!)
-* Easier (Config it to your hearts delay, or boot it pretty much out of the box!)
-* More Active (Because shit just needs to work!)
-* Simpler dependencies (All the options!)
-* Awesome API (Because awesome is just awesome!)
+* Smarter/Faster RCON (Meaning faster commands!)
+* Easier (but still 100% configurable!)
+* Light-weight (Less LOC means less fail!)
+* Multi-config (No need to install multiple times just to run it on different servers!)
+* Powerfull API (Meaning you can do anything!)
+* More database options! (Mysql, Sqlite, Postgres)
+* Less buggy! (We've learned from others mistakes)
+* Supports modded ioq3 servers! (for extra features)
 
 ##Installation
-Although we're currently in a semi-beta stage, your welcome to test and give us feedback on the bot (and we've even spotted it used in production a few places!). We cant assure you that we wont break things in the future, but we'll try to keep the bot as backwards compatible and easy to upgrade as possible!
+Although we're currently in our beta stages, your welcome to test and give us feedback on the bot (although production use is currently recommended!). We cant assure you that we wont break things in the future, but we'll try to keep the bot as backwards compatible and easy to upgrade as possible!
     
-To install, make sure you have Python. If you do, just clone the repository (or download one of the zip/tar files from the [downloads section](https://github.com/b1naryth1ef/UrTBot/downloads)), then:
+To install, make sure you have Python and our dependencies (Peewee, dateutil). If you do, just clone the repository (or download one of the zip/tar files from the [downloads section](https://github.com/b1naryth1ef/UrTBot/downloads)), then:
 1. Run `python start.py` to create a new, blank config file and edit it as you please (pay attention to the botConfig section which contains important rcon details) (read up on [[Configs]])!   
 2. Start the server in a console with the command `python wrapper.py`, this will start the stand-alone server.    
 3. In a new console window, run the command `python start.py`, this will start the bot.    
