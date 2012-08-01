@@ -1,8 +1,9 @@
-Developing mods with the UrTBot API is fun, simple, and extremely powerful. All thats required is one .py file inside the bot/mods/ directory, with a function and any imports/commands/listeners/events you want, and UrTBot will handle the basic operation. UrTBot will even gives you cool functions and classes for managing configs, permissions, and more!    
+#Developing Mods
+If your a novice, or a professional programmer, the UrTBot API provides a smart and clean interface with lots of basic and complex functionality to allow you to build whatever you want! All thats required to have a running mod is one Python file inside the bot/mods/ directory. UrTBot was built to be respective to the unique and seperate coding styles of individuals, allowing for lots of leg room in how you design your mod. UrTBot even gives you cool functions and classes for managing configs, permissions, and more!    
 
 ## Plugin Structure
     
-Plugins are simply one python file, that contain a few imports and basic functions, and are allowed to interact freely with UrTBot. Plugins contain a few main ways they interact with UrTBot, functions, commands, events and listeners.    
+Plugins are simply one Python file, that contain a few imports and basic functions, and are allowed to interact freely with UrTBot. Plugins contain a few main ways they interact with UrTBot, functions, commands, events and listeners.    
 
 ### Plugin Functions
 For UrTBot to interact with your plugin, it needs some handy functions to call. Inside your plugin, you should have the following 3 major plugins, which when called can do whatever you want (but we have some basic suggestions).    
@@ -63,7 +64,7 @@ When your function is called, UrTBot will pass in an `FiredCommand` object, with
 ## Event Structure
 Events are the second major basis of UrTBot. They allow both your plugin to interact with global UrT events, and other plugins. Events are separated into two parts, the `Event` and the `Listener`.   
 **Events**       
-Events are individual, none-duplicate named, containers that will "fire" when that event happens. They send data to listeners, which can then act on that data, separately from the event and its handler. To register an event, create a new `A.Event` object. To fire that event, simply call `myObj.fire(mydata)` where mydata is a dictionary (or similarly operable data structure) with any data your listeners might need.    
+Events are individual, none-duplicate named, containers that will "fire" when that event happens. They send data to listeners, which can then act on that data, separately from the event and its handler. To register an event, create a new `A.Event` object. To fire that event, simply call `myObj.fire(mydata)` where mydata is a dictionary (or similarly operable data structure) with any data your listeners might need. To see what events are avalible to use, and what information they'll pass on to your listener, see [[Events]]    
 **Listeners**
 Listeners are functions/classes/etc that want to know when an event, action or thing happens. They are directly tied to individual events, and are called whenever that event goes off. More than one listener may "listen" onto an event, and all will get called when the event is fired. To listen onto an event, use `A.addListener` or the preferred method of using the built-in decorator, `@listener`.
     
