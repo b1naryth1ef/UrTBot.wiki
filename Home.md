@@ -22,7 +22,7 @@ To install, make sure you have Python and our dependencies (Peewee, dateutil). I
 2. Start the server in a console with the command `python wrapper.py`, this will start the stand-alone server.    
 3. In a new console window, run the command `python start.py`, this will start the bot.    
 4. Enjoy! Please report bugs to the [issues](https://github.com/b1naryth1ef/UrTBot/issues) section!   
-
+    
 ##Developing Mods
 UrTBot has an awesome API that allows developers to interface and control the game server however they want. We'd love for you to start making mods, and even though the Mod API is subject to change in future versions, we encourage users to jump right in and have fun. Checkout: [[Developing Mods]] for more on developing your own kickass plugins/mods!    
     
