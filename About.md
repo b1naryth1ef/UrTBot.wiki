@@ -1,4 +1,4 @@
-UrTBot is a lightweight(ish), no-dependencies, performance tweaked bot for Urban Terror (based on Q3).
+About the authors:
 
 ## Authors
 B1naryth1ef      
