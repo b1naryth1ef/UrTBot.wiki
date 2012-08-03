@@ -1,5 +1,4 @@
-
-###Client Events
+##Client Events
 
 * `CLIENT_HIT` [`ATK`, `DEF`]:    
   * `client`: DEF/ATK Object    
