@@ -1,6 +1,6 @@
 ##Client Events
 
-* `CLIENT_HIT` [`ATK`, `DEF`]: Called when a client either hits someone, or is hit by a bullet.    
+* `CLIENT_HIT` [`ATK`, `DEF`]:      
   * `client`: DEF/ATK Object    
   * `attacker`: Attacker client object    
   * `victim`: Victim client object    
