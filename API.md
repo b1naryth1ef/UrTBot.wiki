@@ -1,14 +1,14 @@
-#API Methods    
+# API Methods    
     
-##Q3API() Class (q3api.py)
+## Q3API() Class (q3api.py)
 The Q3API class provides a basic interface to the Urban Terror server. You should use this for most RCON calls, as some actions are hooked by the bot to help manage functionality (for instance, we keep track of server demos internally).
 
-####Variables
+#### Variables
 - `obj.B`: a reference to the BOT() class
 - `obj.Q`: a reference to the RCON() class
 - `obj.R`: a function reference to the RCON().rcon function
 
-####Functions
+#### Functions
 To note, all references of player below suggest either a CID or Player object.    
 
 - `say(msg)`: Says msg to the entire server
@@ -21,10 +21,10 @@ To note, all references of player below suggest either a CID or Player object.
 - `getObj(txt, reply=None)`: Attemps to find a player by some input (user usually) and `if reply`, calls it with error messages.
 - `getAdminList()`: Get a list of clients with the 'leetlevel'
 
-##API() Class (api.py)
+## API() Class (api.py)
 The API class provides an exstensive interface for controlling plugins, events, listeners and commands. Its the basis of our API between the bot and plugins.
 
-####Variables
+#### Variables
 - `obj.plugins`: a dictionary of plugins `name:object`
 - `obj.commands`: a dictionary of commands `command:dict`
 - `obj.aliases`: a dictionary of aliases `alias:command`
@@ -35,7 +35,7 @@ The API class provides an exstensive interface for controlling plugins, events, 
 - `obj.Q3`: a reference to the Q3API() class
 - `obj.config`: a reference to the global config object
 
-####Functions
+#### Functions
 - `addModule(name, obj)`: Add a module named `name`, with object `obj`
 - `addCommand(cmd, func, desc='', usage='', level=0, alias=[])`: Add a command with function `func` and details desc, usage, level and alias.
 - `rmvCommand(cmd)`: Remove a command
