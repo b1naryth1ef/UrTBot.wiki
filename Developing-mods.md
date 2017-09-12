@@ -1,4 +1,4 @@
-#Developing Mods
+# Developing Mods
 If your a novice, or a professional programmer, the UrTBot API provides a smart and clean interface with lots of basic and complex functionality to allow you to build whatever you want! All thats required to have a running mod is one Python file inside the bot/mods/ directory. UrTBot was built to be respective to the unique and seperate coding styles of individuals, allowing for lots of leg room in how you design your mod. UrTBot even gives you cool functions and classes for managing configs, permissions, and more!    
 
 ## Plugin Structure
